@@ -4,7 +4,7 @@ from .serializers import CompteSerializer
 from rest_framework import status
 
 @api_view(["POST"]) #cette vue n'accepte que les post
-def authentification(request):
+def inscription(request):
     serializer= CompteSerializer(data=request.data)
     if serializer.is_valid():
         serializer.save()

@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'psycopg',
     'rest_framework',
     'dotenv',
+    'Travelapp',
 
 ]
 
@@ -135,4 +136,10 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
 }
