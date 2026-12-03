@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from datetime import timedelta #pour CORS Simple_JWT
 
 load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -45,10 +46,13 @@ INSTALLED_APPS = [
     'dotenv',
     'Travelapp',
     'Extern',
+    'corsheaders'
 
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware", #ajout pendant CORS
+    "django.middleware.security.SecurityMiddleware", #ajout pendant CORS
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -144,3 +148,17 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
 }
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+]
+    
+
+
+SIMMPLE_JWT ={
+
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=1)
+}
+
+
+
