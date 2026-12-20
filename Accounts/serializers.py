@@ -32,5 +32,14 @@ class CompteSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         validated_data.pop("password_confirm")
         return User.objects.create_user(**validated_data)
-    
-    
+
+
+class ProfilSerializer(serializers.ModelSerializer):
+    nb_voyages_possedes = serializers.IntegerField(source="voyages_possedes.count", read_only=True)
+    nb_voyages_participes = serializers.IntegerField(source="voyages_participes.count", read_only=True)
+
+    class Meta:
+        model = User
+        fields = ["id", "username", "email", "first_name", "last_name", "date_joined",
+                  "nb_voyages_possedes", "nb_voyages_participes"]
+        read_only_fields = fields

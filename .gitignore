@@ -1,1 +1,19 @@
+# Secrets
 .env
+
+# Environnement virtuel
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Divers
+db.sqlite3
+staticfiles/
+.vscode/
+*.log
+
+# Historique privé des sessions Claude
+historique_claude/
