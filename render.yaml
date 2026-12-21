@@ -1,0 +1,27 @@
+# Configuration de Render : New > Blueprint lit ce fichier et crée le service
+services:
+  - type: web
+    name: travelhub-rablou03
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn Travel.wsgi
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true # Render crée une clé au hasard
+      - key: DEBUG
+        value: "False"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://travelhub-front-six.vercel.app
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER
+        value: postgres.xnyuxkgxoxhnrgrmiwqr
+      - key: DB_PASSWORD
+        sync: false # secret : Render le demande, il n'est jamais écrit ici
+      - key: DB_HOST
+        value: aws-1-ca-central-1.pooler.supabase.com
+      - key: DB_PORT
+        value: "5432"
